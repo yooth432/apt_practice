@@ -254,9 +254,11 @@ const mapDraw=async()=>{if(!M)return;const me=++turn,b=band(),k=F.k.split('|'),g
  const s=marks.find(m=>m.on);if(s&&!M.map.getBounds().contain(s.at))M.map.setCenter(s.at);label();
  const miss=[...new Set(got.filter(x=>!x.at&&!good.some(y=>y.id===x.id)).map(x=>x.name))],err=got.filter(x=>x.at==='err').length;
  $('mn').hidden=!miss.length&&!err;$('mn').textContent=(miss.length?`지도에서 위치를 찾지 못한 곳: ${miss.join(', ')}. 위의 목록에서는 고를 수 있습니다.`:'')+(err?` ${err}곳은 위치를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.`:'')};
-const mapStart=()=>{const s=document.createElement('script'),t=setTimeout(mfail,15000),bad=()=>{clearTimeout(t);mfail()};s.onerror=bad;s.onload=()=>{try{kakao.maps.load(()=>{try{clearTimeout(t);$('map').hidden=false;const map=new kakao.maps.Map($('map'),{center:new kakao.maps.LatLng(37.52,127.12),level:7});if(matchMedia('(pointer:fine)').matches){map.addControl(new kakao.maps.ZoomControl,kakao.maps.ControlPosition.RIGHT);map.setZoomable(false)}
+const mapStart=()=>{const s=document.createElement('script'),t=setTimeout(mfail,15000),bad=()=>{clearTimeout(t);mfail()};s.onerror=bad;s.onload=()=>{try{kakao.maps.load(()=>{try{clearTimeout(t);$('map').hidden=false;const map=new kakao.maps.Map($('map'),{center:new kakao.maps.LatLng(37.52,127.12),level:7});if(matchMedia('(any-pointer:fine)').matches)map.addControl(new kakao.maps.ZoomControl,kakao.maps.ControlPosition.RIGHT);
   M={map,geo:new kakao.maps.services.Geocoder};kakao.maps.event.addListener(map,'idle',label);new ResizeObserver(()=>{if($('map').clientWidth&&M){map.relayout();label()}}).observe($('map'));
   fetch('addr.json',{cache:'no-cache'}).then(r=>r.json()).then(a=>{A=a}).catch(()=>{}).then(mapDraw)}catch(_){bad()}})}catch(_){bad()}};s.src=`https://dapi.kakao.com/v2/maps/sdk.js?appkey=${KEY}&libraries=services&autoload=false`;document.head.append(s)};
+// 페이지를 내리던 중 지도가 커서 밑으로 들어오면 확대하지 않고 페이지를 계속 내린다.
+let out=-1e9;addEventListener('wheel',e=>{const t=performance.now();if(!$('map').contains(e.target))out=t;else if(t-out<300){out=t;e.stopPropagation()}},{capture:true,passive:true});
 $('mb').addEventListener('click',()=>pick('',''));
 const P={g:'',d:'',k:'',src:[],on:null,all:false};
 const names=()=>{const q=$('ps').value.replace(/\s/g,'').toLowerCase(),m=new Map;for(const t of P.src)if((!P.g||t.area===P.g)&&(!P.d||t.dong===P.d)&&(!q||(t.dong+t.apt).replace(/\s/g,'').toLowerCase().includes(q))){const k=key(t);m.set(k,(m.get(k)||0)+1)}
