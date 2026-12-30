@@ -1,0 +1,7 @@
+.env
+.env.*
+*.env
+env.txt
+seen.json
+small.json
+__pycache__/

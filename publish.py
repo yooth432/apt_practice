@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""새로 만든 사이트 자료를 검사한 뒤 이 폴더로 옮긴다. API는 호출하지 않는다.
+
+사용: python3 publish.py 자료폴더
+자료가 오늘(한국 시간) 것이 아니거나 이상하면 아무것도 바꾸지 않고 오류로 끝난다.
+"""
+import csv, io, json, os, sys, urllib.parse
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FILES = ("trades.csv", "meta.json", "sales.json")
+COLS = ["date", "area", "dong", "apt", "m2", "floor", "price", "small"]
+
+
+def main():
+    data = {}
+    for f in FILES:
+        with open(os.path.join(sys.argv[1], f), encoding="utf-8", newline="") as h:
+            data[f] = h.read()
+    meta = json.loads(data["meta.json"])[0]
+    today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
+    if not meta["updated"].startswith(today):
+        sys.exit(f"오늘 자료가 아니어서 게시하지 않습니다: {meta['updated']} 갱신")
+    rows = list(csv.DictReader(io.StringIO(data["trades.csv"])))
+    if not rows or list(rows[0]) != COLS or len(rows) != meta["count"]:
+        sys.exit(f"거래 자료가 이상해 게시하지 않습니다: {len(rows)}건, 기록상 {meta['count']}건")
+    with open(os.path.join(HERE, "trades.csv"), encoding="utf-8") as h:
+        old = sum(1 for _ in csv.DictReader(h))
+    if len(rows) < old * 0.8:
+        sys.exit(f"거래가 {old}건에서 {len(rows)}건으로 크게 줄어 게시하지 않습니다.")
+    json.loads(data["sales.json"])[0]["items"]
+    key = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    if key:
+        raw = urllib.parse.unquote(key)
+        if any(k in t for t in data.values() for k in (key, raw, urllib.parse.quote(raw, safe=""))):
+            sys.exit("자료에 인증키가 들어 있어 게시하지 않습니다.")
+    for f, t in data.items():
+        with open(os.path.join(HERE, f), "w", encoding="utf-8", newline="") as h:
+            h.write(t)
+    print(f"{meta['updated']} 갱신, 거래 {len(rows)}건")
+
+
+if __name__ == "__main__":
+    main()
