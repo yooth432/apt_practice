@@ -57,9 +57,8 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#101
 .dh{padding:14px 18px 10px;border-bottom:1px solid var(--line);display:grid;gap:10px}.dh>div:first-child{display:flex;justify-content:space-between;align-items:center}.dh h2{margin:0}.dh .seg{margin:0}
 .dh select,.dh input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px;font-size:16px}
 #pl{overflow-y:auto;overscroll-behavior:contain;flex:1;padding:0 10px 18px}
-#pl h3{position:sticky;top:0;background:#fff;color:var(--mut);font-size:14px;margin:0;padding:12px 8px 6px}
 #pl button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;border:0;border-radius:10px;background:none;text-align:left;padding:6px 8px}#pl button:hover{background:var(--page)}#pl button[aria-pressed=true]{background:var(--soft);color:var(--pri);font-weight:700}#pl button span:last-child{flex:none}
-#pl>p{padding:18px 8px}
+#pl>p{padding:12px 8px 6px}#pl small{font-weight:400;margin-left:4px}
 .mh{display:flex;justify-content:space-between;align-items:center;gap:12px}.mh .txt{flex:none;min-height:44px}
 #map{height:min(460px,62vh);border-radius:14px;overflow:hidden;margin-top:12px;background:var(--page)}#map[hidden]{display:none}#mn{margin-top:10px}
 .mk{display:block;border:0;background:none;padding:0;position:relative;font:600 13px/1.25 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);white-space:nowrap}
@@ -285,8 +284,8 @@ let out=-1e9;addEventListener('wheel',e=>{const t=performance.now();if(!$('map')
 $('mb').addEventListener('click',()=>pickD(''));
 const P={g:'',d:''};
 const names=()=>{const q=$('ps').value.replace(/\s/g,'').toLowerCase(),m=new Map;for(const t of base())if((!P.g||t.area===P.g)&&(P.d==='*'?F.ds.includes(dk(t)):!P.d||t.dong===P.d)&&(!q||(t.dong+t.apt).replace(/\s/g,'').toLowerCase().includes(q))){const k=key(t);m.set(k,(m.get(k)||0)+1)}
- const r=[...m].map(([k,n])=>[k,n,...k.split('|')]).sort((a,b)=>GU.indexOf(a[2])-GU.indexOf(b[2])||a[3].localeCompare(b[3],'ko')||a[4].localeCompare(b[4],'ko',{numeric:true}));let h='',o='';
- for(const[k,n,g,d,a]of r){if(h!==g+d){h=g+d;o+=`<h3>${esc(g)} ${esc(d)}</h3>`}o+=`<button type="button" data-k="${esc(k)}" aria-pressed="${F.ks.includes(k)}"><i></i><span>${esc(a)}</span><span class="mut">${n}건</span></button>`}
+ const r=[...m].map(([k,n])=>[k,n,...k.split('|')]).sort((a,b)=>b[1]-a[1]||a[4].localeCompare(b[4],'ko',{numeric:true})||a[3].localeCompare(b[3],'ko'));let o=r.length?'<p class="mut">최근 13개월 거래가 많은 순서입니다.</p>':'';
+ for(const[k,n,g,d,a]of r)o+=`<button type="button" data-k="${esc(k)}" aria-pressed="${F.ks.includes(k)}"><i></i><span>${esc(a)} <small class="mut">${esc(d)}</small></span><span class="mut">${n.toLocaleString()}건</span></button>`;
  $('pl').innerHTML=o+(r.length?'':'<p class="mut">맞는 단지가 없습니다.</p>');$('pl').scrollTop=0;cnt()};
 const cnt=()=>{$('pc').textContent=F.ks.length?`${F.ks.length}곳 고름 (최대 ${MAX}곳)`:`최대 ${MAX}곳까지 고를 수 있습니다.`};
 const pdong=()=>{$('pg').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.v===P.g));$('pn').innerHTML='<option value="">모든 동</option>'+(F.ds.length>1?`<option value="*">고른 동 ${F.ds.length}곳</option>`:'')+GU.filter(u=>!P.g||u===P.g).flatMap(u=>[...new Set(T.filter(t=>t.area===u).map(t=>t.dong))].sort().map(d=>`<option value="${u}|${esc(d)}">${P.g?'':u+' '}${esc(d)}</option>`)).join('');$('pn').value=P.d==='*'?'*':P.d?P.g+'|'+P.d:''};
