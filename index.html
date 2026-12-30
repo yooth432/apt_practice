@@ -66,6 +66,13 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#101
 #pl h3{position:sticky;top:0;background:#fff;color:var(--mut);font-size:14px;margin:0;padding:12px 8px 6px}
 #pl button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;border:0;border-radius:10px;background:none;text-align:left;padding:6px 8px}#pl button:hover{background:var(--page)}#pl button[aria-pressed=true]{background:var(--soft);color:var(--pri);font-weight:700}#pl button span:last-child{flex:none}
 #pl>p{padding:18px 8px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px}.mh .txt{flex:none;min-height:44px}
+#map{height:min(460px,62vh);border-radius:14px;overflow:hidden;margin-top:12px;background:var(--page)}#map[hidden]{display:none}#mn{margin-top:10px}
+.mk{display:block;border:0;background:none;padding:0;position:relative;font:600 13px/1.25 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);white-space:nowrap}
+.mk span{display:block;background:#fff;border:1.5px solid var(--pri);border-radius:10px;padding:5px 9px;box-shadow:0 2px 6px #10182833;text-align:center}.mk em{display:block;font-style:normal;font-weight:800;color:var(--pri)}
+.mk.dot{padding:9px}.mk.dot span{width:14px;height:14px;padding:0;border:2px solid #fff;background:var(--pri);border-radius:50%;font-size:0}.mk.dot em{display:none}
+.mk.mini{font-size:12px}.mk.mini span{padding:4px 6px;border-radius:8px}.mk.mini em{display:none}
+.mk.on span{background:var(--pri);color:#fff;border-color:#fff}.mk.on em{color:#fff}@media(hover:hover){.mk:hover span{background:var(--pri);color:#fff;border-color:#fff}.mk:hover em{color:#fff}}
 @media(max-width:640px){dialog{width:100vw;max-width:100vw;height:86dvh;max-height:86dvh;margin:auto 0 0;border-radius:18px 18px 0 0}}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--pri);font-weight:600}
 #msg{min-height:24px;margin-top:8px}#msg.bad{color:#b4232a}
@@ -100,6 +107,12 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 </div>
 </div>
 <div class="pane" id="p-deals">
+<section class="card" id="mc">
+<div class="mh"><h2>지도에서 고르기</h2><button type="button" class="txt" id="mb" hidden>모든 동 보기</button></div>
+<p class="mut" id="mt">지도를 불러오는 중입니다.</p>
+<div id="map"></div>
+<p class="mut" id="mn" hidden></p>
+</section>
 <div class="two" id="kpi"></div>
 <section class="card">
 <h2>동별 중위 거래가</h2>
@@ -161,7 +174,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 <p><b>아파트만</b> 국토교통부가 아파트로 분류한 거래만 담아 오피스텔과 빌라는 없습니다. 아파트로 분류된 원룸형 건물도 있어, 최근 13개월에 거래된 가장 큰 집이 전용 40㎡ 미만인 단지는 기본 화면에서 뺐습니다. 이 기준은 이 페이지에서 정한 것이라 실제 소형 아파트가 빠질 수 있습니다.</p>
 <p><b>호가 비교</b> 같은 단지에서 전용면적 차이가 3㎡ 이내인 거래와 비교합니다. 최근 3개월 거래가 없으면 최근 13개월 거래로 비교합니다. 층, 향, 수리 상태에 따른 차이는 반영하지 않습니다.</p>
 <p>중위가는 거래를 가격순으로 세웠을 때 한가운데 값입니다. 거래 신고 기한이 계약 후 30일이라 최근 한 달의 거래는 나중에 더 늘어날 수 있습니다.</p>
-<p class="mut">참고용 자료이며 국토교통부가 운영하는 사이트가 아닙니다. 계약 전에는 <a href="https://rt.molit.go.kr">국토교통부 실거래가 공개시스템</a>에서 확인하세요.</p>
+<p class="mut">참고용 자료이며 국토교통부가 운영하는 사이트가 아닙니다. 계약 전에는 <a href="https://rt.molit.go.kr">국토교통부 실거래가 공개시스템</a>에서 확인하세요. 지도는 카카오맵이며, 단지 위치는 거래 자료의 주소를 카카오맵에서 그때그때 찾아 표시합니다.</p>
 </footer>
 <script>{
 const $=i=>document.getElementById(i),GU=['송파구','강동구'],B=['60㎡ 이하','60~85㎡','85~135㎡','135㎡ 초과'];
@@ -203,9 +216,9 @@ const ro=new ResizeObserver(e=>e.forEach(x=>draw(x.target)));
 const dongs=()=>{const ls=GU.filter(u=>!F.g||u===F.g).flatMap(u=>[...new Set(T.filter(t=>t.area===u).map(t=>t.dong))].sort().map(n=>[u,n]));
  $('fg').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.v===F.g&&(!F.d||!!F.g)));
  const sc=$('fd').scrollLeft;$('fd').innerHTML=`<button data-g="${F.g}" data-d="" aria-pressed="${!F.d}">모든 동</button>`+ls.map(([u,n])=>`<button data-g="${u}" data-d="${esc(n)}" aria-pressed="${F.d===n&&F.g===u}">${esc(n)}</button>`).join('');$('fd').scrollLeft=sc};
-const pick=(g,d,k='')=>{F.g=g;F.d=d;F.k=k;dongs();all()};
+const pick=(g,d,k='')=>{F.g=g;F.d=d;F.k=k;if(k&&form&&!form.get().k)form.set({k});dongs();all()};
 const all=()=>{shown=30;if(F.k&&!base().some(inQ))F.k='';$('q').firstChild.textContent=F.k?F.k.split('|')[2]:'모든 단지';$('q').classList.toggle('has',!!F.k);kpi();bars();list();ro.disconnect();$('plots').innerHTML=groups().map(([n],i)=>`<div><h3>${esc(n)}</h3><div class="plot" data-i="${i}"></div></div>`).join('');
- document.querySelectorAll('.plot').forEach(p=>ro.observe(p));const b=$('fb').value;document.querySelectorAll('.key span').forEach((e,i)=>e.hidden=b!==''&&+b!==i);sales()};
+ document.querySelectorAll('.plot').forEach(p=>ro.observe(p));const b=$('fb').value;document.querySelectorAll('.key span').forEach((e,i)=>e.hidden=b!==''&&+b!==i);sales();mapDraw()};
 $('fg').addEventListener('click',e=>{const t=e.target.closest('button');if(t)pick(t.dataset.v,'')});
 $('fd').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const{g,d}=t.dataset;pick(g,d);const n=$('fd').querySelector(`[data-d="${CSS.escape(d)}"]`);n?.focus({preventScroll:true});n?.scrollIntoView({block:'nearest',inline:'center'})});
 for(const i of['fb','sm'])$(i).addEventListener('input',all);
@@ -219,6 +232,32 @@ const sales=()=>{if(!S)return;const g=F.g,d=F.d,now=new Date(Date.now()+9*36e5).
  r.sort((a,b)=>(st(a)==='접수 마감')-(st(b)==='접수 마감'));$('sm2').hidden=smore||r.length<=Math.max(6,live);
  $('sl').innerHTML=r.slice(0,smore?r.length:Math.max(6,live)).map(x=>`<div class="fig"><span class="tag${st(x)==='접수 마감'?'':' on'}">${st(x)}</span><h3>${esc(x.name)}</h3><p>${esc(x.kind)}, ${esc(x.units)}세대</p><p>${esc(x.addr)}</p><p class="mut">공고 ${esc(x.notice)}<br>청약 ${esc(x.start||'미정')} ~ ${esc(x.end||'미정')}<br>당첨자 발표 ${esc(x.win||'미정')}, 입주 예정 ${esc(x.move||'미정')}${x.price?'<br>분양가 '+esc(x.price):''}</p>${/^https:\/\//.test(x.url||'')?`<p><a href="${esc(x.url)}">청약홈 공고 보기</a></p>`:''}</div>`).join('')};
 $('more').addEventListener('click',()=>{shown+=30;list()});
+// 카카오맵: 좌표는 저장하지 않고 화면을 여는 동안에만 쓴다(운영정책). 키는 이 사이트 도메인에서만 작동하는 JavaScript 키다.
+const KEY='3281939093b1acbe2ee1c16fc3391a7a';let M=null,A={},scope='',turn=0,marks=[];const pos=new Map;
+const mfail=()=>{M=null;turn++;$('map').hidden=$('mb').hidden=$('mn').hidden=true;$('mt').textContent='지도를 불러오지 못했습니다. 위의 구, 동, 단지 목록으로 똑같이 고를 수 있습니다.'};
+const locate=(q,ok)=>{if(!pos.has(q))pos.set(q,new Promise(r=>{const t=setTimeout(()=>{pos.delete(q);r('err')},8000);M.geo.addressSearch(q,(x,st)=>{clearTimeout(t);const S=kakao.maps.services.Status;if(st===S.ERROR){pos.delete(q);return r('err')}const h=st===S.OK&&x.find(ok);r(h?new kakao.maps.LatLng(h.y,h.x):null)},{analyze_type:kakao.maps.services.AnalyzeType.EXACT})}));return pos.get(q)};
+const label=()=>{if(!M)return;const pr=M.map.getProjection(),used=[];const box=m=>{const c=pr.containerPointFromCoords(m.at),w=m.el.offsetWidth/2+1,h=m.el.offsetHeight/2+1;return[c.x-w,c.y-h,c.x+w,c.y+h]},cross=(b,u)=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1];
+ if(marks[0]?.dong)return;
+ for(const m of marks){m.el.classList.remove('dot');const b=box(m),hit=!m.on&&used.some(u=>cross(b,u));m.el.classList.toggle('dot',hit);if(!hit)used.push(b);m.o.setZIndex(m.on?3:hit?1:2)}};
+const mapDraw=async()=>{if(!M)return;const me=++turn,b=band(),k=F.k.split('|'),g=F.k?k[0]:F.g,d=F.k?k[1]:F.d,D=base().filter(t=>(!g||t.area===g)&&(!d||t.dong===d)),by=new Map;
+ for(const t of D){const id=d?key(t):t.area+'|'+t.dong,x=by.get(id)||{id,n:0,v:[]};x.n++;if(t.b===b&&ago(t)<91)x.v.push(t.p);by.set(id,x)}
+ $('mb').hidden=!d;$('mt').textContent=d?`${g} ${d}의 단지를 누르면 그 단지의 시세와 거래만 보여 줍니다. 가격은 최근 3개월 전용 ${B[b]} 중위가입니다.`:'동을 누르면 그 동의 단지가 나옵니다.';
+ const jobs=[...by.values()].sort((x,y)=>(y.id===F.k)-(x.id===F.k)||y.n-x.n).flatMap(x=>{const[u,n,a]=x.id.split('|');if(!d)return[{...x,name:n,q:`서울 ${u} ${n}`,ok:r=>r.address?.region_3depth_name===n}];
+  const js=A[x.id]||[];return js.length?js.map(j=>/ /.test(j)?{...x,name:a,q:`서울 ${u} ${j}`,ok:r=>r.road_address?.region_3depth_name===n&&r.road_address.address_name.endsWith(' '+j)}:({...x,name:a,q:`서울 ${u} ${n} ${j}`,ok:r=>{const z=r.address;return z&&z.region_3depth_name===n&&[z.main_address_no,z.sub_address_no].filter(Boolean).join('-')===j}})):[{...x,name:a}]});
+ const sc=[g,d,$('sm').checked].join();if(sc!==scope){marks.forEach(m=>m.o.setMap(null));marks=[];$('mn').hidden=false;$('mn').textContent='위치를 찾는 중입니다.'}
+ const got=[];let i=0;await Promise.all(Array.from({length:8},async()=>{while(i<jobs.length&&me===turn){const j=jobs[i++];got.push({...j,at:j.q?await locate(j.q,j.ok):null})}}));
+ if(me!==turn||!M)return;marks.forEach(m=>m.o.setMap(null));
+ const good=got.filter(x=>x.at&&x.at!=='err').sort((x,y)=>(y.id===F.k)-(x.id===F.k)||y.n-x.n);
+ marks=good.map(x=>{const el=document.createElement('button'),on=x.id===F.k,v=med(x.v);el.type='button';el.className='mk'+(on?' on':'')+(d?'':' mini');el.title=x.name;el.setAttribute('aria-pressed',on);el.innerHTML=`<span>${esc(x.name)}${v&&d?`<em>${(v/1e4).toFixed(1)}억</em>`:''}</span>`;
+  el.onclick=()=>{const[u,n]=x.id.split('|');d?pick(u,n,on?'':x.id):pick(u,n)};const o=new kakao.maps.CustomOverlay({position:x.at,content:el,xAnchor:.5,yAnchor:.5,clickable:true});o.setMap(M.map);return{el,o,at:x.at,on,dong:!d}});
+ if(sc!==scope&&marks.length){scope=sc;const bd=new kakao.maps.LatLngBounds;marks.forEach(m=>bd.extend(m.at));M.map.setBounds(bd,0,0,0,0);const fits=()=>{const p=M.map.getProjection(),W=$('map').clientWidth,H=$('map').clientHeight;return marks.every(m=>{const c=p.containerPointFromCoords(m.at);return c.x>30&&c.x<W-30&&c.y>22&&c.y<H-22})};if(M.map.getLevel()<3)M.map.setLevel(3);while(M.map.getLevel()>3&&fits())M.map.setLevel(M.map.getLevel()-1);if(!fits())M.map.setLevel(M.map.getLevel()+1)}
+ const s=marks.find(m=>m.on);if(s&&!M.map.getBounds().contain(s.at))M.map.setCenter(s.at);label();
+ const miss=[...new Set(got.filter(x=>!x.at&&!good.some(y=>y.id===x.id)).map(x=>x.name))],err=got.filter(x=>x.at==='err').length;
+ $('mn').hidden=!miss.length&&!err;$('mn').textContent=(miss.length?`지도에서 위치를 찾지 못한 곳: ${miss.join(', ')}. 위의 목록에서는 고를 수 있습니다.`:'')+(err?` ${err}곳은 위치를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.`:'')};
+const mapStart=()=>{const s=document.createElement('script'),t=setTimeout(mfail,15000),bad=()=>{clearTimeout(t);mfail()};s.onerror=bad;s.onload=()=>{try{kakao.maps.load(()=>{try{clearTimeout(t);$('map').hidden=false;const map=new kakao.maps.Map($('map'),{center:new kakao.maps.LatLng(37.52,127.12),level:7});if(matchMedia('(pointer:fine)').matches){map.addControl(new kakao.maps.ZoomControl,kakao.maps.ControlPosition.RIGHT);map.setZoomable(false)}
+  M={map,geo:new kakao.maps.services.Geocoder};kakao.maps.event.addListener(map,'idle',label);new ResizeObserver(()=>{if($('map').clientWidth&&M){map.relayout();label()}}).observe($('map'));
+  fetch('addr.json',{cache:'no-cache'}).then(r=>r.json()).then(a=>{A=a}).catch(()=>{}).then(mapDraw)}catch(_){bad()}})}catch(_){bad()}};s.src=`https://dapi.kakao.com/v2/maps/sdk.js?appkey=${KEY}&libraries=services&autoload=false`;document.head.append(s)};
+$('mb').addEventListener('click',()=>pick('',''));
 const P={g:'',d:'',k:'',src:[],on:null,all:false};
 const names=()=>{const q=$('ps').value.replace(/\s/g,'').toLowerCase(),m=new Map;for(const t of P.src)if((!P.g||t.area===P.g)&&(!P.d||t.dong===P.d)&&(!q||(t.dong+t.apt).replace(/\s/g,'').toLowerCase().includes(q))){const k=key(t);m.set(k,(m.get(k)||0)+1)}
  const r=[...m].map(([k,n])=>[k,n,...k.split('|')]).sort((a,b)=>GU.indexOf(a[2])-GU.indexOf(b[2])||a[3].localeCompare(b[3],'ko')||a[4].localeCompare(b[4],'ko',{numeric:true}));let h='',o=P.all?`<button type="button" data-k="" aria-pressed="${!P.k}"><span>모든 단지</span><span></span></button>`:'';
@@ -298,6 +337,6 @@ Promise.all([get('trades.csv').then(r=>r.text()),get('meta.json').then(r=>r.json
  T=parse(c).map(t=>({...t,p:+t.price,b:+t.m2<=60?0:+t.m2<=85?1:+t.m2<=135?2:3}));
  last=T.reduce((m,t)=>t.date>m?t.date:m,'');$('upd').textContent=`${m.updated} 갱신, 마지막 계약일 ${last}`;dongs();all();
  get('sales.json').then(r=>r.json()).then(([x])=>{S=x;sales()}).catch(()=>{$('sinfo').textContent='분양 정보를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
- compare(T,last);if(back)restore(back);
+ compare(T,last);if(back)restore(back);mapStart();
 }).catch(()=>{$('upd').textContent='거래 자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
 }</script></body></html>

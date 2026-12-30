@@ -12,6 +12,27 @@ FILES = ("trades.csv", "meta.json", "sales.json")
 COLS = ["date", "area", "dong", "apt", "m2", "floor", "price", "small"]
 
 
+GUS = {"11710": "송파구", "11740": "강동구"}
+
+
+def addresses(seen):
+    """단지별 지번(addr.json)에 새 단지를 더한다. seen.json에서는 공개 자료인 구, 동, 지번, 단지 이름만 읽는다."""
+    with open(os.path.join(HERE, "addr.json"), encoding="utf-8") as h:
+        addr = json.load(h)
+    try:
+        with open(seen, encoding="utf-8") as h:
+            keys = list(json.load(h))
+    except (OSError, ValueError) as e:
+        print(f"새 단지 주소는 더하지 못했습니다: {type(e).__name__}")
+        keys = []
+    for k in keys:
+        code, dong, jibun, apt = k.split("|")[:4]
+        js = addr.setdefault(f"{GUS[code]}|{dong}|{apt}", []) if code in GUS and jibun else []
+        if jibun not in js:
+            js.append(jibun)
+    return json.dumps(dict(sorted(addr.items())), ensure_ascii=False, indent=0)
+
+
 def main():
     data = {}
     for f in FILES:
@@ -34,6 +55,7 @@ def main():
         raw = urllib.parse.unquote(key)
         if any(k in t for t in data.values() for k in (key, raw, urllib.parse.quote(raw, safe=""))):
             sys.exit("자료에 인증키가 들어 있어 게시하지 않습니다.")
+    data["addr.json"] = addresses(os.path.join(sys.argv[1], "..", "seen.json"))
     for f, t in data.items():
         with open(os.path.join(HERE, f), "w", encoding="utf-8", newline="") as h:
             h.write(t)
