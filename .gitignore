@@ -5,3 +5,6 @@ env.txt
 seen.json
 small.json
 __pycache__/
+
+*셔틀*.csv
+*셔틀*.xlsx

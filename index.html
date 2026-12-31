@@ -91,13 +91,23 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#101
 .tabs{display:flex;background:#fff;border-radius:18px;box-shadow:0 1px 2px #1018280d,0 6px 20px #1018280f;padding:6px;gap:4px}
 .tabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:13px;text-decoration:none;color:var(--mut);font-weight:700;font-size:17px}.tabs a[aria-current=page]{background:var(--pri);color:#fff}
 .pane{display:grid;gap:18px}.pane[hidden]{display:none}
+.wapt{display:flex;align-items:center;gap:2px;border-left:4px solid var(--s);background:var(--page);border-radius:10px;padding:6px 4px 6px 12px}.wapt>div{flex:1}.wapt b,.wapt small{display:block}.wapt .txt{flex:none;min-height:44px}
+#wa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px;margin-top:14px}.wx{flex:none;width:44px;height:44px;border:0;background:none;font-size:22px;line-height:1;color:var(--mut)}.wadd{min-height:58px;border:2px dashed #b9c0cc;border-radius:10px;background:none;color:var(--pri);font-weight:700}
+.wb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.wb button,#wn button[type=submit]{min-height:48px;border:0;border-radius:12px;background:var(--soft);color:var(--pri);font-weight:700;padding:0 18px}.wb button[hidden],#wl[hidden],#wn[hidden],#wm[hidden],#wmap[hidden],#wrc[hidden]{display:none}#wn button[type=submit]{background:var(--pri);color:#fff}
+#wn{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#wn input{flex:1 1 200px;min-height:48px;border:1px solid #b9c0cc;border-radius:12px;padding:0 14px;font-size:16px}
+#ws{list-style:none;margin:6px 0 0;padding:0}#ws li{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}#wl{margin-top:12px}#wl summary{min-height:44px;display:flex;align-items:center;color:var(--pri);font-weight:600;cursor:pointer}
+#wm{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff6e0;border-radius:12px;padding:4px 4px 4px 14px;margin-top:10px;font-weight:700}#wmc{scroll-margin-top:12px}
+#wmap{height:min(460px,60vh);border-radius:14px;overflow:hidden;margin-top:12px;background:var(--page);isolation:isolate}#wmap.aim,#wmap.aim *{cursor:crosshair!important}.wp{pointer-events:none;position:relative;width:14px;height:14px;border-radius:50%;border:2px solid #fff;background:var(--s,var(--ink));box-shadow:0 1px 4px #10182866}.wp.b{border-radius:4px}.wp span{position:absolute;left:50%;top:14px;transform:translateX(-50%);white-space:nowrap;font:600 12px/1.3 Pretendard,"Malgun Gothic",sans-serif;background:#fff;border-radius:6px;padding:2px 6px;box-shadow:0 1px 4px #10182833}.wp.g span{background:var(--s);color:#fff}
+.wtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:14px 0 18px}.wtop>div{background:var(--page);border:2px solid transparent;border-radius:14px;padding:14px 16px}.wtop .win{border-color:var(--s)}.wtop b.n{display:block;font-size:34px;line-height:1.25;font-weight:800}
+.wt a{color:var(--ink);font-size:18px;text-decoration-color:#b9c0cc;text-underline-offset:3px}.wt a.lo{color:var(--pri);font-weight:800}.wt th small{display:block;font-weight:400}
+@media(max-width:480px){.tabs a{font-size:16px}.wtop{grid-template-columns:1fr 1fr}.wtop>div{padding:12px}}
 </style></head><body>
 <header class="hero"><svg viewBox="0 0 520 240" aria-hidden="true"><defs><pattern id="w" width="16" height="18" patternUnits="userSpaceOnUse"><rect width="9" height="10" fill="#ffd98a" opacity=".85"/></pattern></defs><rect x="20" y="120" width="72" height="120" fill="#4a73ee"/><rect x="28" y="132" width="56" height="108" fill="url(#w)"/><rect x="104" y="60" width="64" height="180" fill="#3b63e4"/><rect x="112" y="72" width="48" height="168" fill="url(#w)"/><rect x="180" y="95" width="88" height="145" fill="#5a82f5"/><rect x="188" y="107" width="72" height="133" fill="url(#w)"/><path d="M300 240 316 70 325 14 334 70 350 240Z" fill="#8fabff"/><path d="M325 14v226" stroke="#c9d7ff" stroke-width="2"/><rect x="364" y="50" width="72" height="190" fill="#3b63e4"/><rect x="372" y="62" width="56" height="178" fill="url(#w)"/><rect x="446" y="105" width="64" height="135" fill="#4a73ee"/><rect x="454" y="117" width="48" height="123" fill="url(#w)"/><path d="M0 240q130-34 260-14t260-8v22Z" fill="#1a43c4"/></svg>
 <h1>서울시 송파구/강동구 아파트 실거래 현황</h1>
 <p id="upd">거래 자료를 불러오는 중입니다.</p>
 </header>
 <main>
-<nav class="tabs" aria-label="보기"><a href="#deals">실거래</a><a href="#sales">분양</a></nav>
+<nav class="tabs" aria-label="보기"><a href="#deals">실거래</a><a href="#sales">분양</a><a href="#shuttle">셔틀 거리</a></nav>
 <div class="card" id="filt">
 <div class="seg" id="fv" role="group" aria-label="보기"><button data-v="">모든 단지</button><button data-v="1"></button></div>
 <div class="chips" id="ff" role="group" aria-label="즐겨찾기 단지 (여러 개 선택 가능)" hidden></div>
@@ -148,6 +158,33 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#101
 <button id="sm2" class="txt" hidden>지난 공고 모두 보기</button>
 </section>
 </div>
+<div class="pane" id="p-shuttle" hidden>
+<section class="card">
+<h2>비교할 아파트</h2>
+<p class="mut">고른 아파트에서 셔틀 정류장까지 걸어가는 시간을 나란히 비교합니다. 처음에는 즐겨찾기 단지가 들어 있고, 최대 5곳까지 고를 수 있습니다.</p>
+<div id="wa"></div>
+</section>
+<section class="card">
+<h2>셔틀 정류장</h2>
+<p><b>정류장은 지금 쓰는 브라우저에만 저장됩니다.</b> 사이트에 올라가지 않아 다른 방문자는 볼 수 없습니다.</p>
+<p class="mut" id="wc" role="status"></p>
+<div class="wb"><button type="button" id="wopen">정류장 파일 불러오기</button><button type="button" id="wnew">지도에서 추가</button><button type="button" id="wsmp">버스 정류장 예시로 보기</button><button type="button" id="wsave">파일로 저장</button><button type="button" id="wclr">모두 지우기</button></div>
+<input type="file" id="wfile" accept=".csv,.txt,text/csv,text/plain" hidden aria-label="정류장 파일">
+<form id="wn" hidden><input name="n" maxlength="60" placeholder="정류장 이름" aria-label="정류장 이름" autocomplete="off" required><button type="submit">추가</button><button type="button" class="txt" id="wnx">취소</button></form>
+<details id="wl" hidden><summary>정류장 목록 보기</summary><ul id="ws"></ul></details>
+</section>
+<section class="card" id="wrc" hidden>
+<h2>걸어서 걸리는 시간</h2>
+<p class="mut">시속 4km로 계산했고 신호 대기는 넣지 않아 실제로는 더 걸릴 수 있습니다. 시간을 누르면 카카오맵 도보 길찾기가 열리며, 이때 그 정류장 위치가 카카오맵으로 전달됩니다.</p>
+<div id="wr"></div>
+</section>
+<section class="card" id="wmc">
+<h2>지도</h2>
+<p class="mut" id="wmt">동그라미는 아파트 출입구, 네모는 정류장입니다.</p>
+<div id="wm" role="status" hidden><span></span><button type="button" class="txt" id="wcan">취소</button></div>
+<div id="wmap"></div>
+</section>
+</div>
 </main>
 <dialog id="pd" aria-labelledby="pt"><div class="dh"><div><h2 id="pt">단지 고르기</h2><button type="button" class="txt" id="px">닫기</button></div>
 <div id="pf" style="display:grid;gap:10px"><div class="seg" id="pg" role="group" aria-label="구"><button type="button" data-v="">전체</button><button type="button" data-v="송파구">송파구</button><button type="button" data-v="강동구">강동구</button></div><select id="pn" aria-label="동"></select></div>
@@ -157,6 +194,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#101
 <p><b>자료</b> 국토교통부 <a href="https://www.data.go.kr/data/15126468/openapi.do">아파트 매매 실거래가 상세 자료</a>(공공데이터포털). 송파구와 강동구의 최근 13개월 매매 계약이며, 해제된 계약은 뺐습니다. 분양 정보는 한국부동산원 <a href="https://www.data.go.kr/data/15098547/openapi.do">청약홈 분양정보</a>입니다.</p>
 <p><b>아파트만</b> 국토교통부가 아파트로 분류한 거래만 담아 오피스텔과 빌라는 없습니다. 아파트로 분류된 원룸형 건물도 있어, 최근 13개월에 거래된 가장 큰 집이 전용 40㎡ 미만인 단지는 기본 화면에서 뺐습니다. 이 기준은 이 페이지에서 정한 것이라 실제 소형 아파트가 빠질 수 있습니다.</p>
 <p><b>즐겨찾기</b> 즐겨찾기한 단지는 보고 있는 브라우저에만 저장됩니다. 다른 기기에서는 따로 추가해야 하고, 브라우저 기록을 지우면 처음 상태로 돌아갑니다.</p>
+<p><b>셔틀 거리</b> 길과 출입구 위치는 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자의 자료(Overture Maps 2026년 12월판)로 계산합니다. 출입구는 단지 진입 도로가 단지 경계와 만나는 곳이라 정문과 다를 수 있습니다.</p>
 <p>중위가는 거래를 가격순으로 세웠을 때 한가운데 값입니다. 거래 신고 기한이 계약 후 30일이라 최근 한 달의 거래는 나중에 더 늘어날 수 있습니다.</p>
 <p class="mut">참고용 자료이며 국토교통부가 운영하는 사이트가 아닙니다. 계약 전에는 <a href="https://rt.molit.go.kr">국토교통부 실거래가 공개시스템</a>에서 확인하세요. 지도는 카카오맵이며, 단지 위치는 거래 자료의 주소를 카카오맵에서 그때그때 찾아 표시합니다.</p>
 </footer>
@@ -311,29 +349,32 @@ const mapStart=()=>{const s=document.createElement('script'),t=setTimeout(mfail,
 for(const e of['pointerdown','wheel'])$('map').addEventListener(e,()=>{touched=true},{capture:true,passive:true});
 let out=-1e9;addEventListener('wheel',e=>{const t=performance.now();if(!$('map').contains(e.target))out=t;else if(t-out<300){out=t;e.stopPropagation()}},{capture:true,passive:true});
 $('mb').addEventListener('click',()=>pickD(''));
-const P={g:'',d:''};
-const names=()=>{const q=$('ps').value.replace(/\s/g,'').toLowerCase(),m=new Map;for(const t of F.fav?T:pool())if((!P.g||t.area===P.g)&&(P.d==='*'?F.ds.includes(dk(t)):!P.d||t.dong===P.d)&&(!q||(t.dong+t.apt).replace(/\s/g,'').toLowerCase().includes(q))){const k=key(t);m.set(k,(m.get(k)||0)+1)}
+const P={g:'',d:''};let WP=null; // 셔틀 탭에서 단지를 고를 때만 {ks,flip}
+const names=()=>{const q=$('ps').value.replace(/\s/g,'').toLowerCase(),m=new Map;for(const t of F.fav||WP?T:pool())if((!P.g||t.area===P.g)&&(P.d==='*'?F.ds.includes(dk(t)):!P.d||t.dong===P.d)&&(!q||(t.dong+t.apt).replace(/\s/g,'').toLowerCase().includes(q))){const k=key(t);m.set(k,(m.get(k)||0)+1)}
  const r=[...m].map(([k,n])=>[k,n,...k.split('|')]).sort((a,b)=>b[1]-a[1]||a[4].localeCompare(b[4],'ko',{numeric:true})||a[3].localeCompare(b[3],'ko'));let o=r.length?'<p class="mut">최근 13개월 거래가 많은 순서입니다.</p>':'';
- for(const[k,n,g,d,a]of r)o+=`<div class="rw"><button type="button" data-k="${esc(k)}" aria-pressed="${(F.fav?FAV:F.ks).includes(k)}"><i></i><span>${esc(a)} <small class="mut">${esc(d)}</small></span><span class="mut">${n.toLocaleString()}건</span></button>${F.fav?'':star(k,a)}</div>`;
+ for(const[k,n,g,d,a]of r)o+=`<div class="rw"><button type="button" data-k="${esc(k)}" aria-pressed="${(WP?WP.ks:F.fav?FAV:F.ks).includes(k)}"><i></i><span>${esc(a)} <small class="mut">${esc(d)}</small></span><span class="mut">${n.toLocaleString()}건</span></button>${F.fav||WP?'':star(k,a)}</div>`;
  $('pl').innerHTML=o+(r.length?'':'<p class="mut">맞는 단지가 없습니다.</p>');$('pl').scrollTop=0;cnt()};
-const cnt=()=>{$('pc').textContent=F.fav?`즐겨찾기 ${favs().length}곳`:F.ks.length?`${F.ks.length}곳 고름 (최대 ${MAX}곳)`:`최대 ${MAX}곳까지 고를 수 있습니다.`};
+const cnt=()=>{$('pc').textContent=WP?`${WP.ks.length}곳 고름 (최대 ${MAX}곳)`:F.fav?`즐겨찾기 ${favs().length}곳`:F.ks.length?`${F.ks.length}곳 고름 (최대 ${MAX}곳)`:`최대 ${MAX}곳까지 고를 수 있습니다.`};
 const pdong=()=>{$('pg').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.v===P.g));$('pn').innerHTML='<option value="">모든 동</option>'+(F.ds.length>1?`<option value="*">고른 동 ${F.ds.length}곳</option>`:'')+GU.filter(u=>!P.g||u===P.g).flatMap(u=>[...new Set(T.filter(t=>t.area===u).map(t=>t.dong))].sort().map(d=>`<option value="${u}|${esc(d)}">${P.g?'':u+' '}${esc(d)}</option>`)).join('');$('pn').value=P.d==='*'?'*':P.d?P.g+'|'+P.d:''};
-const openPick=()=>{if(!T.length)return;const one=!F.fav&&F.ds.length===1&&F.ds[0].split('|');P.g=one?one[0]:F.fav?'':F.g;P.d=one?one[1]:!F.fav&&F.ds.length?'*':'';$('pt').textContent=F.fav?'즐겨찾기 추가·빼기':'단지 고르기';$('ps').value='';pdong();names();$('pd').showModal();$('pl').focus({preventScroll:true})};
-$('q').addEventListener('click',openPick);
+const openPick=()=>{if(!T.length)return;const one=!WP&&!F.fav&&F.ds.length===1&&F.ds[0].split('|');P.g=one?one[0]:F.fav||WP?'':F.g;P.d=one?one[1]:!WP&&!F.fav&&F.ds.length?'*':'';$('pt').textContent=WP?'비교할 아파트 고르기':F.fav?'즐겨찾기 추가·빼기':'단지 고르기';$('ps').value='';pdong();names();$('pd').showModal();$('pl').focus({preventScroll:true})};
+$('q').addEventListener('click',openPick);$('pd').addEventListener('close',()=>{WP=null});
 $('pk').addEventListener('click',()=>$('pd').close());
 $('px').addEventListener('click',()=>$('pd').close());
 $('pd').addEventListener('click',e=>{if(e.target===$('pd'))$('pd').close()});
 $('ps').addEventListener('input',names);
 $('pg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P.g=b.dataset.v;P.d='';pdong();names()});
 $('pn').addEventListener('change',()=>{const[g,d]=$('pn').value.split('|');if(g==='*')P.d='*';else if(d){P.g=g;P.d=d}else P.d='';pdong();names()});
-$('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const fk=b.dataset.f||F.fav&&b.dataset.k;if(fk){setFav(fk);const on=FAV.includes(fk);b.setAttribute('aria-pressed',on);if(b.dataset.f)b.textContent=on?'★':'☆';if(kept)cnt();return}if(choose(b.dataset.k)){b.setAttribute('aria-pressed',F.ks.includes(b.dataset.k));cnt()}});
-const TAB=['deals','sales'],show=()=>{const t=TAB.includes(location.hash.slice(1))?location.hash.slice(1):'deals';for(const x of TAB)$('p-'+x).hidden=x!==t;document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(T.length)view()};
+$('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(WP){const k=b.dataset.k,n=WP.flip(k);if(n.length!==WP.ks.length||n.includes(k)!==WP.ks.includes(k)){WP.ks=n;cnt()}b.setAttribute('aria-pressed',n.includes(k));return}const fk=b.dataset.f||F.fav&&b.dataset.k;if(fk){setFav(fk);const on=FAV.includes(fk);b.setAttribute('aria-pressed',on);if(b.dataset.f)b.textContent=on?'★':'☆';if(kept)cnt();return}if(choose(b.dataset.k)){b.setAttribute('aria-pressed',F.ks.includes(b.dataset.k));cnt()}});
+// 셔틀 탭은 처음 열 때만 불러온다.
+let W=null;const aptAt=async k=>{for(let i=0;i<20&&!M;i++)await new Promise(r=>setTimeout(r,250));if(!M)return null;const[u,n]=k.split('|');for(const j of A[k]||[]){const p=await locate(`서울 ${u} ${/ /.test(j)?'':n+' '}${j}`,()=>true);if(p&&p!=='err')return p}return null};
+const shuttle=()=>{if(!T.length)return;if(W)return W.then(w=>w.shown()).catch(()=>{});W=import('./walk.js').then(m=>m.start({$,esc,toast,favs,names:()=>new Set(T.map(key)),addr:aptAt,pick:(ks,flip)=>{WP={ks,flip};openPick()}}));W.catch(()=>{W=null;$('wa').textContent='이 화면을 불러오지 못했습니다. 새로고침해 주세요.'})};
+const TAB=['deals','sales','shuttle'],show=()=>{const t=TAB.includes(location.hash.slice(1))?location.hash.slice(1):'deals';for(const x of TAB)$('p-'+x).hidden=x!==t;document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('filt').hidden=t==='shuttle';if(T.length)view();if(t==='shuttle')shuttle()};
 addEventListener('hashchange',show);show();
 document.querySelector('.tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();try{history.replaceState(null,'',a.getAttribute('href'))}catch(_){location.hash=a.getAttribute('href')}show()}});
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r});
 Promise.all([get('trades.csv').then(r=>r.text()),get('meta.json').then(r=>r.json())]).then(([c,[m]])=>{
  T=parse(c).map(t=>({...t,p:+t.price,b:+t.m2<=60?0:+t.m2<=85?1:+t.m2<=135?2:3}));
- last=T.reduce((m,t)=>t.date>m?t.date:m,'');$('upd').textContent=`${m.updated} 갱신, 마지막 계약일 ${last}`;dongs();all();
+ last=T.reduce((m,t)=>t.date>m?t.date:m,'');$('upd').textContent=`${m.updated} 갱신, 마지막 계약일 ${last}`;dongs();all();if(location.hash==='#shuttle')shuttle();
  get('sales.json').then(r=>r.json()).then(([x])=>{S=x;sales()}).catch(()=>{$('sinfo').textContent='분양 정보를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
  mapStart();
 }).catch(()=>{$('upd').textContent='거래 자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
