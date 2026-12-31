@@ -6,6 +6,7 @@
 - `trades.csv`, `meta.json`: 최근 13개월 실거래와 갱신 시각 (국토교통부, 공공데이터포털)
 - `sales.json`: 분양 공고 (한국부동산원 청약홈)
 - `addr.json`: 단지별 주소 (국토교통부 실거래 자료). 지도 좌표는 저장하지 않습니다.
+- `years.json`: 단지별 준공연도 (국토교통부 실거래 자료). `complexes.py`가 채웁니다.
 - `publish.py`: 새로 만든 자료를 검사하고 이 폴더로 옮기는 스크립트
 - `walk.js`, `walk.bin`, `gates.json`: 셔틀 거리 탭의 화면과 계산, 걷는 길, 단지 출입구. 길과 출입구는 © OpenStreetMap 기여자(ODbL), Overture Maps 2026-12-16판에서 만들었습니다.
 

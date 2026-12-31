@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""새로 만든 사이트 자료를 검사한 뒤 이 폴더로 옮긴다. API는 호출하지 않는다.
+"""새로 만든 사이트 자료를 검사한 뒤 이 폴더로 옮긴다. API는 준공연도를 모르는 새 단지가 있을 때만 호출한다(complexes.py).
 
 사용: python3 publish.py 자료폴더
 자료가 오늘(한국 시간) 것이 아니거나 이상하면 아무것도 바꾸지 않고 오류로 끝난다.
@@ -33,6 +33,18 @@ def addresses(seen):
     return json.dumps(dict(sorted(addr.items())), ensure_ascii=False, indent=0)
 
 
+def new_years(rows, has_key):
+    """새 단지의 준공연도를 채운다. 실패해도 게시는 계속하고 다음 날 다시 시도한다."""
+    import complexes
+    with open(complexes.PATH, encoding="utf-8") as h:
+        years = json.load(h)
+    keys = {f"{r['area']}|{r['dong']}|{r['apt']}" for r in rows}
+    if has_key and keys - set(years):
+        years = complexes.update()
+    if keys - set(years):
+        print(f"준공연도를 모르는 단지 {len(keys - set(years))}곳")
+
+
 def main():
     data = {}
     for f in FILES:
@@ -59,6 +71,7 @@ def main():
     for f, t in data.items():
         with open(os.path.join(HERE, f), "w", encoding="utf-8", newline="") as h:
             h.write(t)
+    new_years(rows, bool(key))
     print(f"{meta['updated']} 갱신, 거래 {len(rows)}건")
 
 
